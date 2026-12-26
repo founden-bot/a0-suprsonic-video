@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 ENDPOINT = "https://suprsonic.ai/v1/mcp/video"
 KEY_NAME = "SUPRSONIC_API_KEY"
 KEY_PAGE = "https://suprsonic.ai/get-api-key?utm_source=agent-zero&utm_medium=plugin"
@@ -28,7 +28,11 @@ WAIT_LIMIT = 900
 
 
 class VideoError(Exception):
-    """A message the agent and its user can read as it is."""
+    """A message the agent and its user can read as it is. `again`: it was the moment, not the video."""
+
+    def __init__(self, message: str, again: bool = False):
+        super().__init__(message)
+        self.again = again
 
 
 def check_key(key: str) -> str:
@@ -73,7 +77,8 @@ def read_result(result: dict) -> tuple[dict, list[bytes]]:
     except ValueError:
         data = {}
     if result.get("isError"):
-        raise VideoError(str(data.get("message") or data.get("detail") or text.strip() or "The request failed."))
+        said = str(data.get("message") or data.get("detail") or text.strip() or "The request failed.")
+        raise VideoError(said, again=bool(data.get("is_retriable")))
     if not data:
         raise VideoError("Suprsonic answered without a result. Try again in a minute.")
     pictures = []
@@ -93,13 +98,22 @@ async def call(key: str, tool: str, arguments: dict, on_wait=None) -> tuple[dict
         "params": {"name": tool, "arguments": {k: v for k, v in arguments.items() if v not in (None, "")}},
     }
     until = time.monotonic() + WAIT_LIMIT
+    asked_again = False
     async with httpx.AsyncClient(headers=headers, timeout=CALL_TIMEOUT, follow_redirects=False) as client:
         while True:
             try:
                 response = await client.post(ENDPOINT, json=body)
             except httpx.HTTPError as error:
                 raise VideoError(f"Suprsonic could not be reached ({type(error).__name__}). Try again.") from None
-            data, pictures = read_result(_answer(response))
+            try:
+                data, pictures = read_result(_answer(response))
+            except VideoError as error:
+                # A failed call is free, so what may work a moment later is asked once more before the agent hears of it.
+                if not error.again or asked_again:
+                    raise
+                asked_again = True
+                await asyncio.sleep(5)
+                continue
             if data.get("status") != "processing":
                 return data, pictures
             pause = min(max(float(data.get("retry_after_seconds") or 10), 3), 60)

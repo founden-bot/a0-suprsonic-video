@@ -53,7 +53,7 @@ action is done once on a real YouTube video from a cloud machine. The
 ## What you should know
 
 - It sends the video links and options the agent picks to `https://suprsonic.ai/v1/mcp/video`, with your key and
-  `User-Agent: suprsonic-agent-zero/1.0.0`. Speech is transcribed by Suprsonic's speech providers.
+  `User-Agent: suprsonic-agent-zero/1.0.1`. Speech is transcribed by Suprsonic's speech providers.
   [Privacy](https://suprsonic.ai/privacy).
 - It writes only the files you ask for, in the work folder, and never over one that is there. It runs no commands,
   installs nothing and has no updater. Agent Zero already holds the one library it needs (httpx).

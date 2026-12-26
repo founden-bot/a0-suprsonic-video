@@ -53,7 +53,7 @@ def test_reads_the_answer_and_its_pictures(server):
     assert data["title"] == "A" and pictures == [b"hi"]
     asked = server["asked"][0]
     assert asked.headers["authorization"] == "Bearer omk_test"
-    assert asked.headers["user-agent"] == "suprsonic-agent-zero/1.0.0"
+    assert asked.headers["user-agent"] == "suprsonic-agent-zero/1.0.1"
     assert body(asked) == {"name": "video-watch", "arguments": {"url": "https://a.b/v"}}
 
 
@@ -76,6 +76,17 @@ def test_says_why_a_video_did_not_come(server):
     server["answers"] = [answer({"title": "failed", "message": "YouTube has no video at this link."}, error=True)]
     with pytest.raises(client.VideoError, match="YouTube has no video at this link."):
         run(client.call(KEY, "video-info", {"url": "https://a.b/v"}))
+
+
+def test_asks_once_more_when_it_was_the_moment_and_not_the_video(server):
+    slow = {"message": "Timeout after 45s", "is_retriable": True}
+    server["answers"] = [answer(slow, error=True), answer({"title": "A"})]
+    data, _ = run(client.call(KEY, "video-info", {"url": "https://a.b/v"}))
+    assert data["title"] == "A" and len(server["asked"]) == 2
+    server["answers"] = [answer(slow, error=True), answer(slow, error=True), answer({"title": "A"})]
+    with pytest.raises(client.VideoError, match="Timeout"):
+        run(client.call(KEY, "video-info", {"url": "https://a.b/v"}))
+    assert len(server["answers"]) == 1
 
 
 def test_a_missing_or_unknown_key_says_what_to_do(server):
