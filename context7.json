@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Agent Zero Suprsonic Video Plugin (a0-suprsonic-video)",
+  "description": "Agent Zero plugin that reads captions, watches timestamped video frames, transcribes audio, generates SRT/VTT subtitles, and downloads YouTube, TikTok, Instagram Reels, Facebook, and X videos on cloud/VPS servers without datacenter bot blocks.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "__pycache__",
+    ".pytest_cache"
+  ]
+}
