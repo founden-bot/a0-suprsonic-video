@@ -1,0 +1,8 @@
+name: suprsonic_video
+title: Suprsonic Video
+description: Read, watch, subtitle or download a public video from its link (YouTube, TikTok, Instagram, X, Facebook), also where YouTube asks your server to sign in.
+version: 1.0.0
+settings_sections: []
+per_project_config: false
+per_agent_config: false
+always_enabled: false
