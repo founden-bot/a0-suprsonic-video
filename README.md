@@ -32,7 +32,7 @@ One tool, `suprsonic_video`, with five actions:
 
 | Action | What comes back | Credits |
 | --- | --- | --- |
-| `read` | Everything said, with times. Captions when the video has them, else transcribed from the sound | 1, without captions 4 for up to 10 minutes, then 1 per 2 minutes |
+| `read` | Everything said, with times. Captions when the video has them, else transcribed from the sound | 1, without captions 3 for up to 10 minutes, then 1 per 2 minutes |
 | `watch` | What is on screen and what is said, with times, up to 10 minutes a call, and the pictures as files | 5 |
 | `download` | The video, a part of it or its sound, saved in Agent Zero's work folder | 3, sound alone 2 |
 | `subtitles` | An SRT or VTT file | 2 for up to 10 minutes, then 1 per 2 minutes |
