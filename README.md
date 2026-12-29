@@ -38,7 +38,7 @@ One tool, `suprsonic_video`, with five actions:
 | `subtitles` | An SRT or VTT file | 2 for up to 10 minutes, then 1 per 2 minutes |
 | `list` | The videos of a channel, playlist or account | 1 |
 
-A failed call is free. After the free credits, 500 credits are $9 once and do not expire, or take a monthly plan
+A failed call is free. After the free credits, 500 credits are $9 once, valid for 12 months, or take a monthly plan
 ([prices](https://suprsonic.ai/plans?utm_source=agent-zero&utm_medium=readme)).
 
 A text longer than 24,000 characters is saved as a file with its beginning shown, so a long talk does not fill the
